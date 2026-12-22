@@ -1,0 +1,23 @@
+package ec.edu.uce.avanzada.application;
+
+import ec.edu.uce.avanzada.domain.model.Pasaporte;
+import ec.edu.uce.avanzada.domain.repository.PasaporteRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+
+@ApplicationScoped
+@Transactional
+public class PasaporteService {
+
+    @Inject
+    private PasaporteRepository pasaporteRepository;
+
+    public Pasaporte buscarPorId(Integer id) {
+        return this.pasaporteRepository.buscarPorId(id);
+    }
+
+    public void guardar(Pasaporte pasaporte) {
+        this.pasaporteRepository.insertar(pasaporte);
+    }
+}
