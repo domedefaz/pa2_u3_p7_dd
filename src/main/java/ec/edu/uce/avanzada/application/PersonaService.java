@@ -9,7 +9,6 @@ import jakarta.transaction.Transactional;
 @ApplicationScoped
 @Transactional
 public class PersonaService {
-
     @Inject
     private PersonaRepository personaRepository;
 
@@ -17,9 +16,15 @@ public class PersonaService {
         return this.personaRepository.buscarPorId(id);
     }
 
+    public void eliminar(Integer id) {
+        this.personaRepository.eliminar(id);
+    }
+
+    public void actualizar(Persona persona) {
+        this.personaRepository.actualizar(persona);
+    }
+
     public void guardar(Persona persona) {
         this.personaRepository.insertar(persona);
     }
-    
-
 }

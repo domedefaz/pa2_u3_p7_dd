@@ -11,27 +11,26 @@ import jakarta.transaction.Transactional;
 @Transactional
 public class PersonaRepositoryImpl implements PersonaRepository {
 
-    @Inject 
+    @Inject
     private EntityManager entityManager;
 
     @Override
     public Persona buscarPorId(Integer id) {
-        // Implementación del método buscarPorId
         return this.entityManager.find(Persona.class, id);
     }
 
     @Override
     public void eliminar(Integer id) {
-        // Implementación del método eliminar
+        this.entityManager.remove(this.buscarPorId(id));
     }
 
     @Override
-    public void actualizar(ec.edu.uce.avanzada.domain.model.Persona persona) {
-        // Implementación del método actualizar
+    public void actualizar(Persona persona) {
+        this.entityManager.merge(persona);
     }
 
     @Override
-    public void insertar(ec.edu.uce.avanzada.domain.model.Persona persona) {
+    public void insertar(Persona persona) {
         this.entityManager.persist(persona);
     }
 

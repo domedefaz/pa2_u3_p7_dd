@@ -17,6 +17,14 @@ public class PasaporteService {
         return this.pasaporteRepository.buscarPorId(id);
     }
 
+    public void eliminar(Integer id) {
+        this.pasaporteRepository.eliminar(id);
+    }
+
+    public void actualizar(Pasaporte pasaporte) {
+        this.pasaporteRepository.actualizar(pasaporte);
+    }
+
     public void guardar(Pasaporte pasaporte) {
         this.pasaporteRepository.insertar(pasaporte);
     }

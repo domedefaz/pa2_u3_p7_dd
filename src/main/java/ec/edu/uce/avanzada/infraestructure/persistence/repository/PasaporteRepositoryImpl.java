@@ -10,7 +10,6 @@ import jakarta.transaction.Transactional;
 @ApplicationScoped
 @Transactional
 public class PasaporteRepositoryImpl implements PasaporteRepository {
-
     @Inject
     private EntityManager entityManager;
 
@@ -21,10 +20,7 @@ public class PasaporteRepositoryImpl implements PasaporteRepository {
 
     @Override
     public void eliminar(Integer id) {
-        Pasaporte pasaporte = this.buscarPorId(id);
-        if (pasaporte != null) {
-            this.entityManager.remove(pasaporte);
-        }
+        this.entityManager.remove(this.buscarPorId(id));
     }
 
     @Override
