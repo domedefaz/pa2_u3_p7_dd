@@ -1,7 +1,7 @@
 package ec.edu.uce.avanzada.infraestructure.persistence.repository;
 
-import ec.edu.uce.avanzada.domain.model.Persona;
-import ec.edu.uce.avanzada.domain.repository.PersonaRepository;
+import ec.edu.uce.avanzada.domain.model.Matricula;
+import ec.edu.uce.avanzada.domain.repository.MatriculaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -9,14 +9,14 @@ import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 @Transactional
-public class PersonaRepositoryImpl implements PersonaRepository {
+public class MatriculaRepositoryImpl implements MatriculaRepository {
 
     @Inject
     private EntityManager entityManager;
 
     @Override
-    public Persona buscarPorId(Integer id) {
-        return this.entityManager.find(Persona.class, id);
+    public Matricula buscarPorId(Integer id) {
+        return this.entityManager.find(Matricula.class, id);
     }
 
     @Override
@@ -25,13 +25,12 @@ public class PersonaRepositoryImpl implements PersonaRepository {
     }
 
     @Override
-    public void actualizar(Persona persona) {
-        this.entityManager.merge(persona);
+    public void actualizar(Matricula matricula) {
+        this.entityManager.merge(matricula);
     }
 
     @Override
-    public void insertar(Persona persona) {
-        this.entityManager.persist(persona);
+    public void insertar(Matricula matricula) {
+        this.entityManager.persist(matricula);
     }
-
 }
