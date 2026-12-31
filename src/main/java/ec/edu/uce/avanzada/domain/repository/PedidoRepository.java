@@ -1,16 +1,13 @@
 package ec.edu.uce.avanzada.domain.repository;
 
-import java.util.List;
 import ec.edu.uce.avanzada.domain.model.Pedido;
 
 public interface PedidoRepository {
-    void crear(Pedido pedido);
+    public Pedido buscarPorId(Integer id);
 
-    Pedido buscarPorId(Integer id);
+    public void eliminar(Integer id);
 
-    List<Pedido> listarTodos();
+    public void actualizar(Pedido pedido);
 
-    Pedido actualizar(Pedido pedido);
-
-    void eliminar(Integer id);
+    public void insertar(Pedido pedido);
 }

@@ -14,23 +14,26 @@ import jakarta.persistence.Table;
 @Table(name = "pedidos")
 @Entity
 public class Pedido {
-
     @Id
-    @Column(name = "pedi_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
 
+    @Column(name = "pedi_id")
+    private Integer id;
     @Column(name = "pedi_fecha")
     private LocalDate fecha;
-
     @Column(name = "pedi_numero")
     private String numero;
 
-    //muchos a uno
-    //un solo cliente
+    // muchos a uno
+    // un solo cliente
     @ManyToOne
-    @JoinColumn(name = "pedi_id_cliente") 
+    @JoinColumn(name = "pedi_id_cliente")
     private Cliente cliente;
+
+    @Override
+    public String toString() {
+        return "Pedido [id=" + id + ", fecha=" + fecha + ", numero=" + numero + "]";
+    }
 
     public Integer getId() {
         return id;
@@ -64,14 +67,7 @@ public class Pedido {
         this.cliente = cliente;
     }
 
-    @Override
-    public String toString() {
-        return "Pedido [id=" + id + ", fecha=" + fecha + ", numero=" + numero + "]";
-    }
-
-
-
-    //uno a muchos: Cliente (uno) => Pedido (muchos) (OneToMany)
-    //muchos a uno: Pedido (muchos) => Cliente (uno) (ManyToOne)
+    // uno a muchos: Cliente (uno) => Pedido (muchos) (OneToMany)
+    // muchos a uno: Pedido (muchos) => Cliente (uno) (ManyToOne)
 
 }

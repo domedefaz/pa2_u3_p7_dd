@@ -26,7 +26,9 @@ public class Pasaporte {
     @Column(name = "pasa_fecha_emision")
     private LocalDate fechaEmision;
 
-    @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.LAZY)
+    // @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST },fetch =
+    // FetchType.EAGER)
+    @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
     @JoinColumn(name = "pasa_id_persona")
     private Persona persona;
 

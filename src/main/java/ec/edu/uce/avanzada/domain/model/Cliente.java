@@ -15,20 +15,24 @@ import jakarta.persistence.Table;
 @Entity
 public class Cliente {
     @Id
-    @Column(name = "clie_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
 
+    @Column(name = "clie_id")
+    private Integer id;
     @Column(name = "clie_nombre")
     private String nombre;
-
     @Column(name = "clie_cedula")
     private String cedula;
 
-    //uno a muchos
-    //muchos pedidos
+    // uno a muchos
+    // muchos pedidos
     @OneToMany(mappedBy = "cliente", cascade = CascadeType.PERSIST)
     private List<Pedido> pedidos;
+
+    @Override
+    public String toString() {
+        return "Cliente [id=" + id + ", nombre=" + nombre + ", cedula=" + cedula + "]";
+    }
 
     public Integer getId() {
         return id;
@@ -61,11 +65,4 @@ public class Cliente {
     public void setPedidos(List<Pedido> pedidos) {
         this.pedidos = pedidos;
     }
-
-    @Override
-    public String toString() {
-        return "Cliente [id=" + id + ", nombre=" + nombre + ", cedula=" + cedula + "]";
-    }
-    
-
 }
