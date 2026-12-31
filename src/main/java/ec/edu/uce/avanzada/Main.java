@@ -1,15 +1,14 @@
 package ec.edu.uce.avanzada;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import ec.edu.uce.avanzada.application.ClienteService;
-import ec.edu.uce.avanzada.application.PasaporteService;
-import ec.edu.uce.avanzada.application.PedidoService;
-import ec.edu.uce.avanzada.application.PersonaService;
-import ec.edu.uce.avanzada.domain.model.Cliente;
-import ec.edu.uce.avanzada.domain.model.Pedido;
+import ec.edu.uce.avanzada.application.CarreraService;
+import ec.edu.uce.avanzada.application.FacultadService;
+import ec.edu.uce.avanzada.application.MateriaService;
+import ec.edu.uce.avanzada.application.UniversidadService;
+import ec.edu.uce.avanzada.domain.model.Carrera;
+import ec.edu.uce.avanzada.domain.model.Facultad;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -18,15 +17,16 @@ import jakarta.inject.Inject;
 @QuarkusMain
 public class Main implements QuarkusApplication {
     @Inject
-    private PersonaService personaService;
+    private UniversidadService universidadService;
 
     @Inject
-    private PasaporteService pasaporteService;
+    private MateriaService materiaService;
 
     @Inject
-    private ClienteService clienteService;
+    private FacultadService facultadService;
+
     @Inject
-    private PedidoService pedidoService;
+    private CarreraService carreraService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -35,35 +35,35 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        Cliente cl1 = new Cliente();
-        cl1.setCedula("1753029642");
-        cl1.setNombre("Domenica");
+        Facultad f1 = new Facultad();
+        f1.setCodigo("FICA");
+        f1.setNombre("Facultad de Ingenieria y Ciencias Aplicadas");
 
-        Pedido p1 = new Pedido();
-        p1.setNumero("PED-0001");
-        p1.setFecha(LocalDate.now());
-        p1.setCliente(cl1);
+        Carrera c1 = new Carrera();
+        c1.setNombre("Computacion");
+        c1.setDuracion(9);
+        c1.setFacultad(f1);
 
-        Pedido p2 = new Pedido();
-        p2.setNumero("PED-0002");
-        p2.setFecha(LocalDate.now());
-        p2.setCliente(cl1);
+        Carrera c2 = new Carrera();
+        c2.setNombre("Sistemas de Informacion");
+        c2.setDuracion(9);
+        c2.setFacultad(f1);
 
-        Pedido p3 = new Pedido();
-        p3.setNumero("PED-0003");
-        p3.setFecha(LocalDate.now());
-        p3.setCliente(cl1);
+        Carrera c3 = new Carrera();
+        c3.setNombre("Ingenieria Civil");
+        c3.setDuracion(10);
+        c3.setFacultad(f1);
 
-        List<Pedido> pedidos = new ArrayList<>();
-        pedidos.add(p1);
-        pedidos.add(p2);
-        pedidos.add(p3);
-        cl1.setPedidos(pedidos);
+        List<Carrera> carreras = new ArrayList<>();
+        carreras.add(c1);
+        carreras.add(c2);
+        carreras.add(c3);
+        f1.setCarreras(carreras);
 
-        this.clienteService.guardar(cl1);
+        this.facultadService.guardar(f1);
 
-        Cliente cliente = this.clienteService.buscarPorId(cl1.getId());
-        System.out.println(cliente);
+        Facultad facultad = this.facultadService.buscarPorId(f1.getId());
+        System.out.println(facultad);
 
         return 0;
     }

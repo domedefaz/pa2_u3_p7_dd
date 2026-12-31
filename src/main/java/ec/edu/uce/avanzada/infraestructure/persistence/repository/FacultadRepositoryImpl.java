@@ -1,7 +1,7 @@
 package ec.edu.uce.avanzada.infraestructure.persistence.repository;
 
-import ec.edu.uce.avanzada.domain.model.Pasaporte;
-import ec.edu.uce.avanzada.domain.repository.PasaporteRepository;
+import ec.edu.uce.avanzada.domain.model.Facultad;
+import ec.edu.uce.avanzada.domain.repository.FacultadRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -9,13 +9,13 @@ import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 @Transactional
-public class PasaporteRepositoryImpl implements PasaporteRepository {
+public class FacultadRepositoryImpl implements FacultadRepository {
     @Inject
     private EntityManager entityManager;
 
     @Override
-    public Pasaporte buscarPorId(Integer id) {
-        return this.entityManager.find(Pasaporte.class, id);
+    public Facultad buscarPorId(Integer id) {
+        return this.entityManager.find(Facultad.class, id);
     }
 
     @Override
@@ -24,13 +24,12 @@ public class PasaporteRepositoryImpl implements PasaporteRepository {
     }
 
     @Override
-    public void actualizar(Pasaporte pasaporte) {
-        this.entityManager.merge(pasaporte);
+    public void actualizar(Facultad facultad) {
+        this.entityManager.merge(facultad);
     }
 
     @Override
-    public void insertar(Pasaporte pasaporte) {
-        this.entityManager.persist(pasaporte);
+    public void insertar(Facultad facultad) {
+        this.entityManager.persist(facultad);
     }
-
 }

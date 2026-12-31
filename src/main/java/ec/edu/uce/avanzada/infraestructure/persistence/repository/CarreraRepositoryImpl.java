@@ -1,7 +1,7 @@
 package ec.edu.uce.avanzada.infraestructure.persistence.repository;
 
-import ec.edu.uce.avanzada.domain.model.Cliente;
-import ec.edu.uce.avanzada.domain.repository.ClienteRepository;
+import ec.edu.uce.avanzada.domain.model.Carrera;
+import ec.edu.uce.avanzada.domain.repository.CarreraRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -9,13 +9,13 @@ import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 @Transactional
-public class ClienteRepositoryImpl implements ClienteRepository {
+public class CarreraRepositoryImpl implements CarreraRepository {
     @Inject
     private EntityManager entityManager;
 
     @Override
-    public Cliente buscarPorId(Integer id) {
-        return this.entityManager.find(Cliente.class, id);
+    public Carrera buscarPorId(Integer id) {
+        return this.entityManager.find(Carrera.class, id);
     }
 
     @Override
@@ -24,13 +24,12 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     }
 
     @Override
-    public void actualizar(Cliente cliente) {
-        this.entityManager.merge(cliente);
+    public void actualizar(Carrera carrera) {
+        this.entityManager.merge(carrera);
     }
 
     @Override
-    public void insertar(Cliente cliente) {
-        this.entityManager.persist(cliente);
+    public void insertar(Carrera carrera) {
+        this.entityManager.persist(carrera);
     }
-
 }

@@ -11,27 +11,27 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
-@Table(name = "clientes")
+@Table(name = "facultades")
 @Entity
-public class Cliente {
+public class Facultad {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
-    @Column(name = "clie_id")
+    @Column(name = "facu_id")
     private Integer id;
-    @Column(name = "clie_nombre")
+    @Column(name = "facu_nombre")
     private String nombre;
-    @Column(name = "clie_cedula")
-    private String cedula;
+    @Column(name = "facu_codigo")
+    private String codigo;
 
     // uno a muchos
-    // muchos pedidos
-    @OneToMany(mappedBy = "cliente", cascade = CascadeType.PERSIST)
-    private List<Pedido> pedidos;
+    // muchas carreras
+    @OneToMany(mappedBy = "facultad", cascade = CascadeType.PERSIST)
+    private List<Carrera> carreras;
 
     @Override
     public String toString() {
-        return "Cliente [id=" + id + ", nombre=" + nombre + ", cedula=" + cedula + "]";
+        return "Facultad [id=" + id + ", nombre=" + nombre + ", codigo=" + codigo + "]";
     }
 
     public Integer getId() {
@@ -50,19 +50,19 @@ public class Cliente {
         this.nombre = nombre;
     }
 
-    public String getCedula() {
-        return cedula;
+    public String getCodigo() {
+        return codigo;
     }
 
-    public void setCedula(String cedula) {
-        this.cedula = cedula;
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
 
-    public List<Pedido> getPedidos() {
-        return pedidos;
+    public List<Carrera> getCarreras() {
+        return carreras;
     }
 
-    public void setPedidos(List<Pedido> pedidos) {
-        this.pedidos = pedidos;
+    public void setCarreras(List<Carrera> carreras) {
+        this.carreras = carreras;
     }
 }
