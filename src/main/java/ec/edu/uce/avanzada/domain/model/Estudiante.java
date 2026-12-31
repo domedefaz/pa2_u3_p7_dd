@@ -8,22 +8,22 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "personas")
-public class Persona {
+@Table(name = "estudiantes")
+public class Estudiante {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
-    @Column(name = "pers_id")
+    @Column(name = "estu_id")
     private Integer id;
-    @Column(name = "pers_nombre")
-    private String nombre;
-    @Column(name = "pers_cedula")
-    private String cedula;
 
-    // no programo ningun vinculo al ser una entidad padre
+    @Column(name = "estu_codigo")
+    private String codigo;
+
+    @Column(name = "estu_nombre")
+    private String nombre;
+
     @Override
     public String toString() {
-        return "Persona [id=" + id + ", nombre=" + nombre + ", cedula=" + cedula + "]";
+        return "Estudiante [id=" + id + ", codigo=" + codigo + ", nombre=" + nombre + "]";
     }
 
     public Integer getId() {
@@ -34,6 +34,14 @@ public class Persona {
         this.id = id;
     }
 
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
+
     public String getNombre() {
         return nombre;
     }
@@ -41,13 +49,4 @@ public class Persona {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
-
-    public String getCedula() {
-        return cedula;
-    }
-
-    public void setCedula(String cedula) {
-        this.cedula = cedula;
-    }
-
 }

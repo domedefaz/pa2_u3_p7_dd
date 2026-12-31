@@ -14,27 +14,28 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "pasaportes")
-public class Pasaporte {
+@Table(name = "matriculas")
+public class Matricula {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
-    @Column(name = "pasa_id")
+    @Column(name = "matr_id")
     private Integer id;
-    @Column(name = "pasa_numero")
-    private String numero;
-    @Column(name = "pasa_fecha_emision")
-    private LocalDate fechaEmision;
 
-    // @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST },fetch =
+    @Column(name = "matr_numero")
+    private String numero;
+
+    @Column(name = "matr_fecha_registro")
+    private LocalDate fechaRegistro;
+
+    // @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch =
     // FetchType.EAGER)
     @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
-    @JoinColumn(name = "pasa_id_persona")
-    private Persona persona;
+    @JoinColumn(name = "matr_id_estudiante")
+    private Estudiante estudiante;
 
     @Override
     public String toString() {
-        return "Pasaporte [id=" + id + ", numero=" + numero + ", fechaEmision=" + fechaEmision + "]";
+        return "Matricula [id=" + id + ", numero=" + numero + ", fechaRegistro=" + fechaRegistro + "]";
     }
 
     public Integer getId() {
@@ -53,20 +54,19 @@ public class Pasaporte {
         this.numero = numero;
     }
 
-    public LocalDate getFechaEmision() {
-        return fechaEmision;
+    public LocalDate getFechaRegistro() {
+        return fechaRegistro;
     }
 
-    public void setFechaEmision(LocalDate fechaEmision) {
-        this.fechaEmision = fechaEmision;
+    public void setFechaRegistro(LocalDate fechaRegistro) {
+        this.fechaRegistro = fechaRegistro;
     }
 
-    public Persona getPersona() {
-        return persona;
+    public Estudiante getEstudiante() {
+        return estudiante;
     }
 
-    public void setPersona(Persona persona) {
-        this.persona = persona;
+    public void setEstudiante(Estudiante estudiante) {
+        this.estudiante = estudiante;
     }
-
 }

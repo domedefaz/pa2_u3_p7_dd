@@ -1,11 +1,8 @@
 package ec.edu.uce.avanzada;
 
-import java.time.LocalDate;
-
-import ec.edu.uce.avanzada.application.PasaporteService;
-import ec.edu.uce.avanzada.application.PersonaService;
-import ec.edu.uce.avanzada.domain.model.Pasaporte;
-import ec.edu.uce.avanzada.domain.model.Persona;
+import ec.edu.uce.avanzada.application.EstudianteService;
+import ec.edu.uce.avanzada.application.MatriculaService;
+import ec.edu.uce.avanzada.domain.model.Matricula;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -14,10 +11,10 @@ import jakarta.inject.Inject;
 @QuarkusMain
 public class Main implements QuarkusApplication {
     @Inject
-    private PersonaService personaService;
+    private EstudianteService estudianteService;
 
     @Inject
-    private PasaporteService pasaporteService;
+    private MatriculaService matriculaService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -25,12 +22,10 @@ public class Main implements QuarkusApplication {
 
     @Override
     public int run(String... args) throws Exception {
-
-        Pasaporte pasaporte = this.pasaporteService.buscarPorId(3);
-        System.out.println(pasaporte.getNumero());
-        System.out.println(pasaporte.getFechaEmision());
+        Matricula matricula = this.matriculaService.buscarPorId(1);
+        System.out.println(matricula.getNumero());
+        System.out.println(matricula.getFechaRegistro());
 
         return 0;
     }
-
 }
